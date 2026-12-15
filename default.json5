@@ -148,5 +148,14 @@
       matchCurrentValue: 'v0.0.0*',
       enabled: false,
     },
+    {
+      // The major version must match the one that k8s.io/apimachinery
+      // imports. Update it by hand, together with the k8s.io/* modules.
+      description: 'Disable structured-merge-diff major version updates',
+      matchManagers: ['gomod'],
+      matchPackageNames: ['sigs.k8s.io/structured-merge-diff/**'],
+      matchUpdateTypes: ['major'],
+      enabled: false,
+    },
   ],
 }
