@@ -65,6 +65,16 @@
       ],
     },
     {
+      // Patch updates get their own group because a grouped PR carries the
+      // labels of every update in it. This rule is after the Cloud Go deps
+      // rule so that it also takes the patch updates out of that group.
+      description: 'Group and auto-merge Go patch updates',
+      groupName: 'Go patches',
+      matchManagers: ['gomod'],
+      matchUpdateTypes: ['patch'],
+      addLabels: ['skip-review'], // Adding label to allow PRs to automerge
+    },
+    {
       description: 'Group and auto-merge GCB updates',
       groupName: 'Google Cloud Builders',
       matchPackageNames: ['gcr.io/cloud-builders/**'],
@@ -126,7 +136,11 @@
     },
     {
       description: 'Enable auto-merge for selective dependencies',
-      matchPackageNames: ['docker.io/library/golang'],
+      matchPackageNames: [
+        'golang',
+        'docker.io/golang',
+        'docker.io/library/golang',
+      ],
       addLabels: ['skip-review'], // Adding label to allow PRs to automerge
     },
     {
