@@ -65,6 +65,26 @@
       ],
     },
     {
+      // Patch updates get their own group because a grouped PR carries the
+      // labels of every update in it. The cloud provider modules are
+      // excluded, so their patch updates stay in the Cloud Go deps group and
+      // need a review. Keep this list the same as the list in that rule.
+      description: 'Group and auto-merge Go patch updates, except for cloud provider modules',
+      groupName: 'Go patches',
+      matchManagers: ['gomod'],
+      matchPackageNames: [
+        '!github.com/akamai/**',
+        '!github.com/aws/**',
+        '!github.com/Azure/**',
+        '!github.com/AzureAD/**',
+        '!github.com/cloudflare/**',
+        '!github.com/digitalocean/**',
+        '!google.golang.org/api',
+      ],
+      matchUpdateTypes: ['patch'],
+      addLabels: ['skip-review'], // Adding label to allow PRs to automerge
+    },
+    {
       description: 'Group and auto-merge GCB updates',
       groupName: 'Google Cloud Builders',
       matchPackageNames: ['gcr.io/cloud-builders/**'],
@@ -126,7 +146,11 @@
     },
     {
       description: 'Enable auto-merge for selective dependencies',
-      matchPackageNames: ['docker.io/library/golang'],
+      matchPackageNames: [
+        'golang',
+        'docker.io/golang',
+        'docker.io/library/golang',
+      ],
       addLabels: ['skip-review'], // Adding label to allow PRs to automerge
     },
     {
